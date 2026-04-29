@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     STUDENT 1 RESPONSIBILITY: HTML Structure & Navigation
+     - DOCTYPE declaration
+     - html, head, body tags
+     - meta tags for character set and viewport
+     - Link to external CSS file
+     - Header and navigation menu linking all 4 pages
+     - Footer shared across all pages
+     ============================================================ -->
+
+<html lang="en">
+<head>
+    <!-- Character encoding for special characters -->
+    <meta charset="UTF-8">
+    
+    <!-- Responsive viewport settings for mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Page title shown in browser tab -->
+    <title>LOGIN</title>
+    
+    <!-- Link to the shared external stylesheet (Student 3's work) -->
+    <link rel="stylesheet" href="style edited.css">
+</head>
+<body>
+
+    <!-- ============================================================
+         HEADER & NAVIGATION
+         STUDENT 1: This navigation bar appears on EVERY page
+         The "active" class is applied to the current page's link
+         ============================================================ -->
+    <header>
+        <nav>
+            <!-- Website logo / brand name -->
+            <div class="logo">Beyond the Event Horizon</div>
+            
+            <!-- Navigation links list -->
+            <ul>
+                <ul>
+                <li><a href="home.html" class="active">Home</a></li>  
+                <li><a href="anatomy.html">THE SCIENCE</a></li>
+                <li><a href="mission.html">INTERSTELLAR</a></li>
+                <li><a href="index.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ============================================================
+         MAIN CONTENT
+         STUDENT 2 RESPONSIBILITY: Page-specific content
+         - Futuristic login form design
+         - Accessible form labels and inputs
+         - Terminal-style heading
+         - Form structure using semantic HTML
+         ============================================================ -->
+    <main>
+        <!-- Login container wraps the entire form area -->
+        <div class="login-container">
+            
+            <!-- Terminal-style header above the form card -->
+            <div class="terminal-header">
+                <!-- Status light indicator (green = online) -->
+                <span class="status-light"></span>
+                <h1>NASA Crew Access Terminal</h1>
+                
+            </div>
+            
+            <!-- Glass card containing the login form -->
+            <section class="glass-card">
+                <!-- 
+                     Login Form
+                     Note: This form is styled to look functional but does not 
+                     actually submit data anywhere (no backend or JavaScript).
+                     The 'action' attribute is set to '#' to prevent page navigation.
+                -->
+             <form action="home.html" method="GET">
+                    
+                    <!-- Form Group: Username -->
+                    <div class="form-group">
+                        <!-- Label linked to input via 'for' attribute (accessibility) -->
+                        <label for="username">Username</label>
+                        <!-- Text input for the crew member's identifier -->
+                        <input 
+                            type="text" 
+                            id="username" 
+                            name="username" 
+                            placeholder="Enter your crew identifier..."
+                            required
+
+                        >
+                    </div>
+                     <div class="form-group">
+                        <label for="password">Password</label>
+                        <!-- Password input hides characters as dots -->
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            placeholder="Enter your access code..."
+                            required
+                        >
+                    </div>
+                    
+                    <!-- Form Group: Password -->
+                    <div class="form-group">
+                        <label>Crew Designation</label> 
+    <label class="inline-label">
+        <input type="radio" name="role" value="pilot" required> Command Pilot
+    </label> 
+    <label class="inline-label">
+        <input type="radio" name="role" value="scientist"> Chief Scientist
+    </label>
+    <label class="inline-label">
+        <input type="radio" name="role" value="engineer"> Systems Engineer
+    </label>
+    </div>
+
+<div class="form-group">
+<label>Mission Parameters</label> 
+    <label class="inline-label">
+        <input type="checkbox" name="mission" value="wormhole" required> Wormhole Traversal
+    </label> 
+    <label class="inline-label">
+        <input type="checkbox" name="mission" value="gargantua"> Gargantua Proximity
+    </label> 
+    <label class="inline-label">
+        <input type="checkbox" name="mission" value="lazarus"> Lazarus Data Retrieval
+    </label>
+    </div>
+                     
+                
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-submit">
+                        Authenticate
+                    </button>
+                    
+                </form>
+                
+               
+            </section>
+            
+        
+</body>
+</html>

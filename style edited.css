@@ -1,0 +1,535 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap'); 
+
+.wiki-img {
+    /* This pushes the image to the right and lets text wrap around the left */
+    float: right;
+    
+    /* Sets a good starting size. Adjust the 350px up or down if needed! */
+    width: 350px; 
+    
+    /* This ensures the image never takes up more than half the card, keeping text readable */
+    max-width: 50%; 
+    height: auto;
+    
+    /* Pushes the text away from the left side and bottom of the image */
+    margin-left: 2rem; 
+    margin-bottom: 1rem
+}
+/* Centered Transparent Background Image */
+.bg-image {
+    /* Push it behind your website content */
+    position: fixed;
+    z-index: -1;
+    
+    /* The centering trick! */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    /* Make it stretch to fill the width and height of the screen */
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    
+    /* THIS MAKES IT TRANSPARENT */
+    /* 0.0 is completely invisible, 1.0 is completely solid. */
+    /* 0.3 means it is 30% visible. Adjust this number to make it look perfect! */
+    opacity: 0.3; 
+}
+.bg-video {
+    /* Change to absolute so it scrolls away when you move down the page */
+    position: absolute;
+    
+    /* Center it based on the height of your screen (vh) */
+    top: 50vh; 
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    /* Keep your custom size and rounded corners */
+    width: 70vw;
+    height: 50vh;
+    object-fit: cover;
+    border-radius: 24px;
+    
+    /* THIS MAKES IT TRANSPARENT (0.5 = 50% visible) */
+    opacity: 0.4; 
+}
+/* CSS Reset - Remove default browser margins/padding for consistency */
+/* ============================================================
+   INTERSTELLAR - BLACK HOLE PROJECT
+   External Stylesheet for all 4 pages
+   ============================================================ */
+
+/* --------------------------------------------------------------
+   SECTION 1: CSS VARIABLES & RESET
+   STUDENT 3 RESPONSIBILITY: Define the visual identity
+   - Color palette (deep space blacks, golden/orange accents)
+   - Typography settings
+   - Base reset to ensure consistency across browsers
+   -------------------------------------------------------------- */
+
+/* Define CSS custom properties (variables) for easy theming */
+:root {
+    /* Deep space blacks - inspired by the void of space */
+    --space-black: #050508;
+    --deep-space: #0a0a12;
+    --void-grey: #12121e;
+    
+    /* Golden/Orange accents - inspired by Gargantua's accretion disk */
+    --accretion-gold: #ffb347;
+    --accretion-orange: #ff8c00;
+    --accretion-bright: #ffd700;
+    --glow-orange: rgba(255, 140, 0, 0.6);
+    
+    /* Text colors */
+    --text-white: #f0f0f5;
+    --text-dim: #a0a0b0
+
+}
+
+/* Reset default browser styles for consistency */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------
+   SECTION 2: BODY & BACKGROUND EFFECTS
+   STUDENT 3 RESPONSIBILITY: Create the cinematic space atmosphere
+   - Starfield background using layered radial gradients
+   - Base typography and text color
+   - Minimum height to fill viewport
+   -------------------------------------------------------------- */
+
+body {
+
+background-image: url('TASK.jpg');
+
+    /* This ensures the image stays fixed while you scroll */
+    background-attachment: fixed;
+
+    /* This centers the image and makes it cover the whole width and height */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    /* Font settings - clean and readable */
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--text-white);
+    line-height: 1.6;
+    
+    /* Ensure body takes at least full viewport height */
+    min-height: 100vh;
+    
+    /* Prevent horizontal scrolling */
+    overflow-x: hidden;
+}
+
+/* --------------------------------------------------------------
+   SECTION 3: HEADER & NAVIGATION STYLES
+   STUDENT 3 RESPONSIBILITY: Style the top navigation bar
+   - Glassmorphism navigation bar
+   - Glowing hover effects on links
+   - Responsive layout for nav items
+   -------------------------------------------------------------- */
+
+header {
+    /* Fixed navigation at the top */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    
+    /* Semi-transparent dark background with blur */
+    background-color: rgba(5, 5, 8, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    
+    /* Subtle bottom border for definition */
+    border-bottom: 1px solid var(--glass-border);
+    
+    /* Padding inside header */
+    padding: 1rem 2rem
+}
+
+/* Navigation container */
+nav {
+    /* Center the navigation content */
+    max-width: 1200px;
+    margin: 0 auto;
+    
+    /* Flexbox for horizontal layout */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Website logo/title in nav */
+nav .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    
+    /* Golden glow effect for the logo */
+    color: var(--accretion-bright)
+}
+
+/* Navigation links list */
+nav ul {
+    /* Remove bullet points */
+    list-style: none;
+    
+    /* Flexbox for horizontal link layout */
+    display: flex;
+    gap: 2rem;
+}
+
+/* Individual navigation links */
+nav a {
+    /* Remove default underline */
+    text-decoration: none;
+    
+    /* Dim color by default */
+    color: var(--text-dim);
+    
+    /* Smooth transitions for hover effects */
+    transition: all 0.3s ease;
+    
+    /* Font styling */
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+/* Navigation link hover state */
+nav a:hover {
+    /* Bright white on hover */
+    color: var(--accretion-gold)
+}
+
+/* Highlight the active page link */
+nav a.active {
+    color: var(--accretion-gold)
+}
+
+/* --------------------------------------------------------------
+   SECTION 4: MAIN CONTENT CONTAINERS & CARDS
+   STUDENT 3 RESPONSIBILITY: Create the content card design
+   - Glassmorphism effect using backdrop-filter
+   - Glowing borders
+   - Responsive max-width containers
+   - Hover lift effects
+   -------------------------------------------------------------- */
+
+/* Main content area wrapper */
+main {
+    /* Center the content */
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+
+/* --------------------------------------------------------------
+   SECTION 5: HERO SECTION (Landing Page Specific)
+   STUDENT 3 RESPONSIBILITY: Create the cinematic landing effect
+   - Large centered hero with glowing title
+   - Subtitle styling
+   - Accent lines
+   -------------------------------------------------------------- */
+
+.hero {
+    /* Center everything */
+    text-align: center;
+    
+    /* Generous vertical spacing */
+    padding: 6rem 2rem;
+    
+    /* Full width within main */
+    margin: 0 -2rem 2rem -2rem;
+    
+    /* Subtle radial glow behind hero */
+    background: radial-gradient(ellipse at center, rgba(255, 140, 0, 0.08), transparent 70%);
+}
+
+/* Main hero title */
+.hero h1 {
+    font-size: 4rem;
+    font-weight: 300;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    
+    /* White text with golden glow */
+    color: var(--text-white)
+}
+
+/* Subtitle under hero title */
+.hero .subtitle {
+    font-size: 1.3rem;
+    color: var(--accretion-gold);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 2rem
+}
+
+
+/* Hero paragraph */
+.hero p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: var(--text-dim);
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+/* --------------------------------------------------------------
+   SECTION 6: LOGIN FORM STYLES
+   STUDENT 3 RESPONSIBILITY: Design the futuristic terminal form
+   - Input fields with glowing focus states
+   - Futuristic button styling
+   - Terminal-style labels
+   -------------------------------------------------------------- */
+
+/* Login form container - centered and narrower */
+.login-container {
+    max-width: 450px;
+    margin: 4rem auto;
+}
+/* ============================================================
+   FIXED RADIO & CHECKBOX TERMINAL STYLING
+   ============================================================ */
+
+/* 1. Make the main group labels golden and uppercase like "USERNAME" */
+form > label {
+    display: block;
+    margin-top: 1.5rem;
+    margin-bottom: 0.8rem;
+    color: var(--accretion-gold);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* 2. Space out the options so they don't squish together */
+.options-container {
+    display: flex;
+    flex-wrap: wrap; /* Allows items to drop to the next line safely */
+    gap: 15px 25px; /* 15px vertical gap, 25px horizontal gap */
+    margin-bottom: 1.5rem;
+}
+
+/* 3. Align the circle/square and the text perfectly */
+.inline-label {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Precise space between the button and the text */
+    color: var(--text-white);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.inline-label:hover {
+    color: var(--accretion-gold);
+}
+label.inline-label {
+    display: flex;
+    flex-direction: row; /* Forces button and text side-by-side */
+    justify-content: flex-start; /* Packs them to the left */
+    align-items: center;
+    gap: 10px; /* Precise space between the circle/square and the text */
+    
+    /* OVERRIDE the huge margins from Username/Password labels */
+    margin: 0; 
+    padding: 5px 0;
+    
+    /* Reset the text style so it doesn't look like a giant header */
+    color: var(--text-white);
+    font-size: 0.95rem;
+    text-transform: capitalize; /* Or use 'none' if you want exact casing */
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+/* Hover effect */
+label.inline-label:hover {
+    color: var(--accretion-gold);
+}
+
+/* 3. Button sizing and color */
+label.inline-label input[type="radio"],
+label.inline-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0; /* Strip away any hidden margins pushing them right */
+    accent-color: var(--accretion-orange);
+    cursor: pointer;
+}
+/* 4. Force the inputs to be the orange theme color */
+/* Terminal header styling */
+.terminal-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.terminal-header h1 {
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accretion-gold);
+}
+
+
+/* Form group wraps label + input */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+/* Labels styled like terminal prompts */
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--accretion-gold);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Input fields - futuristic dark style */
+.form-group input {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    
+    /* Dark background */
+    background-color: rgba(0, 0, 0, 0.4);
+    
+    /* Glowing border */
+    border: 1px solid rgba(255, 140, 0, 0.3);
+    border-radius: 8px;
+    
+    /* White text */
+    color: var(--text-white);
+    font-size: 1rem;
+    letter-spacing: 1px;
+    
+    /* Smooth border color transition */
+    transition: all 0.3s ease;
+}
+
+/* Input placeholder text */
+.form-group input::placeholder {
+    color: rgba(160, 160, 176, 0.5);
+}
+
+/* Input focus state */
+.form-group input:focus {
+    outline: none;
+    border-color: var(--accretion-orange);
+}
+
+/* Submit button - futuristic style */
+.btn-submit {
+    width: 100%;
+    padding: 1rem;
+    margin-top: 1rem;
+    
+    /* Gradient background */
+    background: #ff8c00;
+    
+    /* Remove default border */
+    border: none;
+    border-radius: 8px;
+    
+    /* Text styling */
+    color: var(--space-black);
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    
+    /* Cursor pointer */
+    cursor: pointer;
+    
+    /* Smooth transitions */
+    transition: all 0.3s ease;
+}
+
+
+/* --------------------------------------------------------------
+   SECTION 7: FOOTER STYLES
+   STUDENT 3 RESPONSIBILITY: Style the shared footer
+   - Centered text
+   - Dim color
+   - Top border for separation
+   -------------------------------------------------------------- */
+
+footer {
+    /* Center text */
+    text-align: center;
+    padding: 2rem;
+    
+    /* Subtle top border */
+    border-top: 1px solid var(--glass-border);
+    
+    /* Dim text color */
+    color: #ff8c00 ;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    
+    /* Push footer down */
+    margin-top: 2rem;
+}
+
+/* --------------------------------------------------------------
+   SECTION 8: RESPONSIVE DESIGN
+   STUDENT 3 RESPONSIBILITY: Ensure mobile compatibility
+   - Adjust font sizes for small screens
+   - Stack navigation vertically
+   - Reduce padding
+   -------------------------------------------------------------- */
+
+/* Tablet and smaller screens */
+@media screen and (max-width: 768px) {
+    /* Stack nav items */
+    nav {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    /* Reduce hero title size */
+    .hero h1 {
+        font-size: 2.5rem;
+        letter-spacing: 4px;
+    }
+    
+    /* Reduce hero subtitle */
+    .hero .subtitle {
+        font-size: 1rem;
+    }
+    
+
+    
+    /* Reduce main padding */
+    main {
+        padding: 1rem;
+    }
+}
+
+/* Very small screens */
+@media screen and (max-width: 480px) {
+    .hero h1 {
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+    }
+    
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+}
